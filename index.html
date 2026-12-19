@@ -1307,7 +1307,12 @@ var CONTACT = { whatsapp: "351935769572", facebook: "https://www.facebook.com/st
   });
   var form=document.getElementById("cform"),msg=document.getElementById("fmsg");
   var ccS=document.getElementById("cc");if(ccS)ccS.addEventListener("change",function(){ccS.dataset.touched="1"});
-  function collect(){var fd=new FormData(form);return{help:fd.getAll("help").join(", "),time:fd.getAll("time").join(", "),name:fd.get("name")||"",email:fd.get("email")||"",phone:(fd.get("phone")?(fd.get("cc")||"")+" "+fd.get("phone"):""),message:fd.get("message")||""}}
+  function fmtPhone(cc,n){n=String(n).trim();if(!n)return"";
+    if(/^(\+|00)/.test(n)){var dg=n.replace(/\D/g,"").replace(/^00/,""),best="";
+      [].forEach.call(document.getElementById("cc").options,function(o){var c=o.value.replace(/\D/g,"");if(dg.indexOf(c)===0&&c.length>best.length)best=c});
+      return best?"+"+best+" "+dg.slice(best.length):"+"+dg}
+    return cc+" "+n.replace(/^0+/,"")}
+  function collect(){var fd=new FormData(form);return{help:fd.getAll("help").join(", "),time:fd.getAll("time").join(", "),name:fd.get("name")||"",email:fd.get("email")||"",phone:fmtPhone(fd.get("cc")||"",fd.get("phone")||""),message:fd.get("message")||""}}
   var sent=false,partialSent="";
   function post(d,subject,keep){d._subject=subject;var ac=window.AbortController?new AbortController():null;if(ac&&!keep)setTimeout(function(){ac.abort()},12000);return fetch(CONTACT.formEndpoint,{method:"POST",keepalive:!!keep,signal:ac&&!keep?ac.signal:undefined,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)})}
   /* Lead saved if someone typed an email or phone and left without sending */
