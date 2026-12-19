@@ -343,6 +343,8 @@ details .a{padding:0 40px 30px 0;max-width:70ch;color:rgba(239,233,221,.8)}
 #fmsg{font-size:14px;color:var(--mute)}
 #fthanks{display:none;padding:34px 0 10px;animation:fth .6s cubic-bezier(.2,.7,.2,1) both}
 #fthanks.on{display:block}#fthanks:focus{outline:0}
+#contact,#cform input,#cform textarea,#cform select{color-scheme:light}
+#fthanks p a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-weight:600}
 @keyframes fth{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 #fthanks .ck{width:64px;height:64px;border-radius:50%;background:var(--accent);display:grid;place-items:center;margin-bottom:22px}
 #fthanks .ck svg{width:30px;height:30px;fill:none;stroke:#06130E;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:fck .5s .25s ease forwards}
@@ -1259,7 +1261,7 @@ footer .meta .prv{color:inherit;text-decoration:none;opacity:.8;white-space:nowr
       </fieldset>
       <div class="send"><button class="btn primary" type="submit">Send message</button><span id="fmsg" role="status"></span></div>
     </form>
-    <div id="fthanks" role="status" aria-live="polite" tabindex="-1"><div class="ck"><svg viewBox="0 0 30 30"><path d="M6 16l6 6 12-13"/></svg></div><h3 id="fth-t"></h3><p id="fth-p"></p><p id="fth-p2"></p><div class="acts"><a class="btn primary" id="fth-wa" target="_blank" rel="noopener"></a></div></div>
+    <div id="fthanks" role="status" aria-live="polite" tabindex="-1"><div class="ck"><svg viewBox="0 0 30 30"><path d="M6 16l6 6 12-13"/></svg></div><h3 id="fth-t"></h3><p id="fth-p"></p><p id="fth-p2"></p></div>
   </div>
 </section>
 </main>
@@ -1323,7 +1325,7 @@ var CONTACT = { whatsapp: "351935769572", facebook: "", instagram: "", linkedin:
     document.getElementById("fth-t").textContent=T("Message received.");
     document.getElementById("fth-p").innerHTML=T("Thanks")+", <b></b>. "+T("We read every message and will reply to")+" <b></b> "+T("within one business day.");
     var bs=document.getElementById("fth-p").getElementsByTagName("b");bs[0].textContent=first;bs[1].textContent=d.email;
-    document.getElementById("fth-p2").textContent=T("In a hurry?");
+    document.getElementById("fth-p2").innerHTML=T("In a hurry?")+' <a id="fth-wa" target="_blank" rel="noopener"></a>.';
     var wa=document.getElementById("fth-wa");wa.textContent=T("Message us on WhatsApp");wa.href="https://wa.me/"+CONTACT.whatsapp+"?text="+encodeURIComponent(T("Hi Studio 37, I just sent a message through the site."));
     form.style.transition="opacity .35s ease";form.style.opacity="0";form.style.pointerEvents="none";setTimeout(function(){form.style.display="none";th.classList.add("on");try{th.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}},360);
   }
