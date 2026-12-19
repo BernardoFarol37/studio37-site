@@ -335,7 +335,8 @@ details .a{padding:0 40px 30px 0;max-width:70ch;color:rgba(239,233,221,.8)}
 #cform .checks input:checked{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--bg2)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 #cform label>input,#cform textarea{display:block;width:100%;margin-top:9px;padding:14px;background:transparent;border:1px solid var(--line);color:var(--ink);font:400 16px/1.4 var(--body);border-radius:0;resize:vertical}
-#cform input:focus,#cform textarea:focus{outline:0;border-color:var(--accent)}
+#cform input:focus,#cform textarea:focus,#cform select:focus{outline:0;border-color:var(--accent)}
+.phrow{display:flex;gap:8px;margin-top:9px}.phrow select{flex:0 0 auto;width:112px;padding:14px 6px;background:transparent;border:1px solid var(--line);color:var(--ink);font:400 16px/1.4 var(--body);border-radius:0}.phrow input{margin-top:0!important;min-width:0;flex:1}
 .send{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 #fmsg{font-size:14px;color:var(--mute)}
 @media(max-width:900px){.cgrid{grid-template-columns:1fr;gap:40px}.checks{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
@@ -1233,7 +1234,7 @@ footer .meta .prv{color:inherit;text-decoration:none;opacity:.8;white-space:nowr
       <div class="two">
         <label class="full">Name *<input name="name" autocomplete="name" required></label>
         <label>Email *<input name="email" type="email" autocomplete="email" required></label>
-        <label>Phone number<input name="phone" type="tel" autocomplete="tel"></label>
+        <label>Phone number<span class="phrow"><select name="cc" id="cc" aria-label="Country code" autocomplete="off"><option value="+1">🇺🇸 +1</option><option value="+351">🇵🇹 +351</option><option value="+34">🇪🇸 +34</option><option value="+44">🇬🇧 +44</option><option value="+31">🇳🇱 +31</option><option value="+33">🇫🇷 +33</option><option value="+49">🇩🇪 +49</option><option value="+39">🇮🇹 +39</option><option value="+55">🇧🇷 +55</option><option value="+353">🇮🇪 +353</option><option value="+41">🇨🇭 +41</option><option value="+32">🇧🇪 +32</option><option value="+61">🇦🇺 +61</option><option value="+971">🇦🇪 +971</option></select><input name="phone" type="tel" autocomplete="tel-national" inputmode="tel"></span></label>
       </div>
       <label>Your message *<textarea name="message" rows="5" required></textarea></label>
       <fieldset><legend>What is the best time for us to reach you?</legend>
@@ -1269,7 +1270,7 @@ footer .meta .prv{color:inherit;text-decoration:none;opacity:.8;white-space:nowr
 </div>
 <script>
 /* Contact details. Paste the real links when the profiles exist. Empty values show a greyed "soon" button. */
-var CONTACT = { whatsapp: "351935769572", facebook: "", instagram: "", linkedin: "", formEndpoint: "https://formsubmit.co/ajax/hello@studio37.marketing", partialLeads: false }; // whatsapp: number with country code, digits only, e.g. "31612345678"
+var CONTACT = { whatsapp: "351935769572", facebook: "", instagram: "", linkedin: "", formEndpoint: "https://formspree.io/f/xljnwqlw", partialLeads: false }; // whatsapp: number with country code, digits only, e.g. "31612345678"
 
 
 (function(){
@@ -1289,9 +1290,10 @@ var CONTACT = { whatsapp: "351935769572", facebook: "", instagram: "", linkedin:
     if(u)a.rel="noopener";else a.className="soon";a.innerHTML=ICON[k];soc.appendChild(a);
   });
   var form=document.getElementById("cform"),msg=document.getElementById("fmsg");
-  function collect(){var fd=new FormData(form);return{help:fd.getAll("help").join(", "),time:fd.getAll("time").join(", "),name:fd.get("name")||"",email:fd.get("email")||"",phone:fd.get("phone")||"",message:fd.get("message")||""}}
+  var ccS=document.getElementById("cc");if(ccS)ccS.addEventListener("change",function(){ccS.dataset.touched="1"});
+  function collect(){var fd=new FormData(form);return{help:fd.getAll("help").join(", "),time:fd.getAll("time").join(", "),name:fd.get("name")||"",email:fd.get("email")||"",phone:(fd.get("phone")?(fd.get("cc")||"")+" "+fd.get("phone"):""),message:fd.get("message")||""}}
   var sent=false,partialSent="";
-  function post(d,subject,keep){d._subject=subject;d._captcha="false";d._template="table";var ac=window.AbortController?new AbortController():null;if(ac&&!keep)setTimeout(function(){ac.abort()},12000);return fetch(CONTACT.formEndpoint,{method:"POST",keepalive:!!keep,signal:ac&&!keep?ac.signal:undefined,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)})}
+  function post(d,subject,keep){d._subject=subject;var ac=window.AbortController?new AbortController():null;if(ac&&!keep)setTimeout(function(){ac.abort()},12000);return fetch(CONTACT.formEndpoint,{method:"POST",keepalive:!!keep,signal:ac&&!keep?ac.signal:undefined,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)})}
   /* Lead saved if someone typed an email or phone and left without sending */
   function partial(){
     if(sent||!CONTACT.formEndpoint||!CONTACT.partialLeads)return;var d=collect(),key=d.email+"|"+d.phone;
@@ -1424,6 +1426,7 @@ function T(s){var l=document.documentElement.lang,i=l==="pt"?0:l==="es"?1:-1;ret
     nodes.forEach(function(x){x[0].nodeValue=x[1]+T(x[2])+x[3]});
     btns.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")===l)});
     try{localStorage.setItem("lang",l)}catch(e){}
+    try{var cc=document.getElementById("cc");if(cc&&!cc.dataset.touched)cc.value=l==="pt"?"+351":l==="es"?"+34":"+1"}catch(e){}
     window.dispatchEvent(new Event("resize"));
   }
   var lg=document.querySelector(".lang");
