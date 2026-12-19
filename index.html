@@ -336,6 +336,7 @@ details .a{padding:0 40px 30px 0;max-width:70ch;color:rgba(239,233,221,.8)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 #cform label>input,#cform textarea{display:block;width:100%;margin-top:9px;padding:14px;background:transparent;border:1px solid var(--line);color:var(--ink);font:400 16px/1.4 var(--body);border-radius:0;resize:vertical}
 #cform input:focus,#cform textarea:focus,#cform select:focus{outline:0;border-color:var(--accent)}
+#cform input:-webkit-autofill,#cform input:-webkit-autofill:hover,#cform input:-webkit-autofill:focus,#cform select:-webkit-autofill,#cform textarea:-webkit-autofill{-webkit-text-fill-color:var(--ink);caret-color:var(--ink);-webkit-box-shadow:0 0 0 1000px var(--bg) inset;box-shadow:0 0 0 1000px var(--bg) inset;transition:background-color 9999s ease-out 0s}
 .phrow{display:flex;gap:8px;margin-top:9px}.phrow select{flex:0 0 auto;width:112px;padding:14px 6px;background:transparent;border:1px solid var(--line);color:var(--ink);font:400 16px/1.4 var(--body);border-radius:0}.phrow input{margin-top:0!important;min-width:0;flex:1}
 .send{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 #fmsg{font-size:14px;color:var(--mute)}
@@ -1324,39 +1325,50 @@ var CONTACT = { whatsapp: "351935769572", facebook: "", instagram: "", linkedin:
   var hint=story.querySelector(".hint"),header=document.querySelector("header"),bar=document.getElementById("bar");
   var centers=[0,0.27,0.47,0.67,0.86];
   var RM=false;try{RM=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+  var TOUCH=false;try{TOUCH=window.matchMedia("(pointer:coarse)").matches}catch(e){}
+  var SH=window.innerHeight,SW=window.innerWidth,stops=[].slice.call(story.querySelectorAll(".stop")).map(function(e){return[e,parseFloat(e.style.top)]});
+  function VH(){return TOUCH&&SW<781?SH:window.innerHeight}
+  function lockH(){
+    var w=window.innerWidth,h=window.innerHeight;
+    if(!TOUCH||w>780){SW=w;SH=h;stage.style.height="";story.style.height="";stops.forEach(function(x){x[0].style.top=x[1]+"svh"});return}
+    if(Math.abs(w-SW)>40){SW=w;SH=h}else if(h>SH){SH=h}
+    stage.style.height=SH+"px";story.style.height=(SH*4.2)+"px";
+    stops.forEach(function(x){x[0].style.top=(x[1]*SH/100)+"px"});
+  }
+  lockH();
   function clamp(x,a,b){return Math.min(b,Math.max(a,x))}
-  function progress(){var r=story.getBoundingClientRect(),span=r.height-window.innerHeight;return span>0?clamp(-r.top/span,0,1):0}
+  function progress(){var r=story.getBoundingClientRect(),span=r.height-VH();return span>0?clamp(-r.top/span,0,1):0}
   var mids=[];for(var q=0;q<centers.length-1;q++)mids.push((centers[q]+centers[q+1])/2);
   function sm(x){x=clamp(x,0,1);return x*x*(3-2*x)}
   function ui(p){
     var Wd=0.055,last=beats.length-1,PH=window.innerWidth<781,M=PH?[0.22,0.42,0.61,0.80]:[0.19,0.375,0.575,0.77];function wd(k,x){return(!PH&&k===0)?(x?0.11:0.07):Wd}
-    var span=Math.max(1,story.offsetHeight-window.innerHeight);
-    stage.style.setProperty("--band",PH?sm((p*span/window.innerHeight-0.62)/0.25).toFixed(3):"0");stage.style.setProperty("--sy",PH?(-Math.min(p*span,window.innerHeight*.46)).toFixed(1)+"px":"0px");
+    var span=Math.max(1,story.offsetHeight-VH());
+    stage.style.setProperty("--band",PH?sm((p*span/VH()-0.62)/0.25).toFixed(3):"0");stage.style.setProperty("--sy",PH?(-Math.min(p*span,VH()*.46)).toFixed(1)+"px":"0px");
     stage.style.setProperty("--end",(PH?sm((p-0.935)/0.065):sm((p-0.895)/0.105)).toFixed(3));
     var best=0,bo=-1;
     for(var i=0;i<beats.length;i++){
       var inn=i===0?1:sm((p-M[i-1])/wd(i-1));
       var out=i===last?0:sm((p-(M[i]-wd(i,1)))/wd(i,1));
       var o=inn*(1-out),ty=(1-inn)*44-out*(!PH&&i===0?80:44);
-      if(PH&&i===0){ty=-p*span;o=(-ty<window.innerHeight)?1-sm((-ty/window.innerHeight-0.12)/0.5):0;}
-      if(PH&&i>=1){var sc=p*span/window.innerHeight,lo=i===1?sc>0.74:p>=M[i-1],hi=i===last||p<M[i];o=lo&&hi?1:0;ty=o?0:(lo?-26:26);}
+      if(PH&&i===0){ty=-p*span;o=(-ty<VH())?1-sm((-ty/VH()-0.12)/0.5):0;}
+      if(PH&&i>=1){var sc=p*span/VH(),lo=i===1?sc>0.74:p>=M[i-1],hi=i===last||p<M[i];o=lo&&hi?1:0;ty=o?0:(lo?-26:26);}
       beats[i].style.setProperty("--o",o.toFixed(3));
       beats[i].style.setProperty("--ty",ty.toFixed(1)+"px");
       beats[i].classList.toggle("on",o>0.5);
-      var dv=(PH&&i===0)?((p*span/window.innerHeight<0.78)?0.6:0):o;if(dv>bo){bo=dv;best=i}
+      var dv=(PH&&i===0)?((p*span/VH()<0.78)?0.6:0):o;if(dv>bo){bo=dv;best=i}
     }
     for(var k=0;k<dots.length;k++){dots[k].setAttribute("aria-current",k===best?"true":"false");dots[k].classList.toggle("done",k<best)}
     if(hint)hint.style.opacity=p<0.03?"1":"0";
   }
   dots.forEach(function(b,i){b.addEventListener("click",function(){
-    window.scrollTo({top:story.offsetTop+(window.innerWidth<781?[0,0.31,0.515,0.705,0.92]:centers)[i]*(story.offsetHeight-window.innerHeight),behavior:RM?"auto":"smooth"});
+    window.scrollTo({top:story.offsetTop+(window.innerWidth<781?[0,0.31,0.515,0.705,0.92]:centers)[i]*(story.offsetHeight-VH()),behavior:RM?"auto":"smooth"});
   })});
   var hold=0;
   document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a){hold=Date.now()+1600;document.documentElement.classList.remove("snap");setTimeout(onScroll,1700)}},true);
   function onScroll(){
     var y=window.scrollY||0;
     if(header)header.classList.toggle("scrolled",y>40);
-    if(bar){var h=document.documentElement.scrollHeight-window.innerHeight;bar.style.transform="scaleX("+(h>0?clamp(y/h,0,1):0)+")"}
+    if(bar){var h=document.documentElement.scrollHeight-VH();bar.style.transform="scaleX("+(h>0?clamp(y/h,0,1):0)+")"}
     var de=document.documentElement,end=story.offsetTop+story.offsetHeight-56;
     var was=de.classList.contains("snapH"),inH=y<end-(was?2:70),inP=false;
     var wasP=de.classList.contains("snapP");
@@ -1364,13 +1376,13 @@ var CONTACT = { whatsapp: "351935769572", facebook: "", instagram: "", linkedin:
     var ok=window.innerWidth<781&&!RM&&Date.now()>hold&&Date.now()>(window.__nosnap||0);
     var wk=document.getElementById("work"),wasW=de.classList.contains("snapW"),inW=false;
     var down=y>=(window.__ly||0);window.__ly=y;
-    if(wk&&!inH&&!inP&&down){var wt=wk.getBoundingClientRect().top+y-40;inW=y>wt-window.innerHeight*.55+(wasW?0:30)&&y<wt+(wasW?70:40)}
+    if(wk&&!inH&&!inP&&down){var wt=wk.getBoundingClientRect().top+y-40;inW=y>wt-VH()*.55+(wasW?0:30)&&y<wt+(wasW?70:40)}
     de.classList.toggle("snap",ok&&(inH||inP||inW));de.classList.toggle("snapH",ok&&inH);de.classList.toggle("snapP",ok&&inP&&!inH);de.classList.toggle("snapW",ok&&inW);
     ui(progress());kick();
   }
   window.addEventListener("scroll",onScroll,{passive:true});
   var wall=null,mx=0,my=0,sx=0,sy=0;
-  if(!RM&&window.matchMedia("(hover:hover) and (pointer:fine)").matches)stage.addEventListener("pointermove",function(e){mx=e.clientX/window.innerWidth-.5;my=e.clientY/window.innerHeight-.5});
+  if(!RM&&window.matchMedia("(hover:hover) and (pointer:fine)").matches)stage.addEventListener("pointermove",function(e){mx=e.clientX/window.innerWidth-.5;my=e.clientY/VH()-.5});
   var half=[];function size(){var ws=[].slice.call(story.querySelectorAll(".wall"));wall=ws.filter(function(w){return w.offsetParent!==null||getComputedStyle(w).display!=="none"})[0]||ws[0];cols=[].slice.call(wall.querySelectorAll(".col"));half=cols.map(function(c){return c.scrollHeight/2||1})}
   var cur=0,last=0,raf=0,vis=true,t=0,FINE=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
   function draw(){
@@ -1390,7 +1402,7 @@ var CONTACT = { whatsapp: "351935769572", facebook: "", instagram: "", linkedin:
     if(!RM||Math.abs(tgt-cur)>0.0004)raf=requestAnimationFrame(loop);else last=0;
   }
   function kick(){if(!raf&&vis)raf=requestAnimationFrame(loop)}
-  window.addEventListener("resize",function(){size();ui(progress());kick()});
+  window.addEventListener("resize",function(){lockH();size();ui(progress());kick()});
   window.addEventListener("load",size);
   size();onScroll();kick();
   if("IntersectionObserver" in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis){last=0;kick()}},{rootMargin:"100px"}).observe(stage)}
