@@ -1243,7 +1243,6 @@ footer .meta .prv{color:inherit;text-decoration:none;opacity:.8;white-space:nowr
           <label><input type="checkbox" name="time" value="Late afternoon">Late afternoon</label>
         </div>
       </fieldset>
-      <p class="fnote" style="margin:0 0 10px;font-size:12px;opacity:.65">If you type your email or phone and leave without sending, we may keep them to follow up. See <a href="privacy.html" style="color:inherit">Privacy</a>.</p>
       <div class="send"><button class="btn primary" type="submit">Send message</button><span id="fmsg" role="status"></span></div>
     </form>
   </div>
@@ -1270,7 +1269,7 @@ footer .meta .prv{color:inherit;text-decoration:none;opacity:.8;white-space:nowr
 </div>
 <script>
 /* Contact details. Paste the real links when the profiles exist. Empty values show a greyed "soon" button. */
-var CONTACT = { whatsapp: "351935769572", facebook: "", instagram: "", linkedin: "", formEndpoint: "https://formsubmit.co/ajax/hello@studio37.marketing" }; // whatsapp: number with country code, digits only, e.g. "31612345678"
+var CONTACT = { whatsapp: "351935769572", facebook: "", instagram: "", linkedin: "", formEndpoint: "https://formsubmit.co/ajax/hello@studio37.marketing", partialLeads: false }; // whatsapp: number with country code, digits only, e.g. "31612345678"
 
 
 (function(){
@@ -1295,7 +1294,7 @@ var CONTACT = { whatsapp: "351935769572", facebook: "", instagram: "", linkedin:
   function post(d,subject,keep){d._subject=subject;d._captcha="false";d._template="table";var ac=window.AbortController?new AbortController():null;if(ac&&!keep)setTimeout(function(){ac.abort()},12000);return fetch(CONTACT.formEndpoint,{method:"POST",keepalive:!!keep,signal:ac&&!keep?ac.signal:undefined,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)})}
   /* Lead saved if someone typed an email or phone and left without sending */
   function partial(){
-    if(sent||!CONTACT.formEndpoint)return;var d=collect(),key=d.email+"|"+d.phone;
+    if(sent||!CONTACT.formEndpoint||!CONTACT.partialLeads)return;var d=collect(),key=d.email+"|"+d.phone;
     var okMail=/.+@.+\..+/.test(d.email),okPhone=d.phone.replace(/\D/g,"").length>=7;
     if(!(okMail||okPhone)||key===partialSent)return;partialSent=key;
     try{post(d,"[Studio37] Unsent form (partial lead)",true).catch(function(){})}catch(e){}
