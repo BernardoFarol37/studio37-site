@@ -1593,14 +1593,5 @@ ss.forEach(function(s){s.addEventListener("click",function(){if(window.matchMedi
   req();
 })();
 </script>
-<script>
-(function(){if(!/[?&]debug=1/.test(location.search))return;
-var d=document.createElement("pre");d.style.cssText="position:fixed;left:6px;bottom:70px;z-index:99999;margin:0;padding:6px 8px;background:rgba(0,0,0,.82);color:#7CFFB2;font:11px/1.35 monospace;pointer-events:none;max-width:92vw;white-space:pre-wrap";document.body.appendChild(d);
-var st=document.getElementById("story"),sg=st&&st.querySelector(".stage"),mx=0,mn=1e9,raf=0;
-function u(){raf=0;var vv=window.visualViewport,ih=innerHeight;mx=Math.max(mx,ih);mn=Math.min(mn,ih);
-d.textContent="inner "+ih+" (min "+mn+" max "+mx+")\nvv "+(vv?Math.round(vv.height):"-")+"  client "+document.documentElement.clientHeight+"\nstage "+(sg?Math.round(sg.getBoundingClientRect().height):"-")+"  top "+(sg?Math.round(sg.getBoundingClientRect().top):"-")+"\nstory "+(st?Math.round(st.getBoundingClientRect().height):"-")+"  y "+Math.round(scrollY)+"\nUA "+navigator.userAgent.replace(/.*\(([^)]*)\).*(Chrome\/[\d.]+|SamsungBrowser\/[\d.]+).*/,"$1 $2").slice(0,70)}
-function q(){if(!raf)raf=requestAnimationFrame(u)}
-addEventListener("scroll",q,{passive:true});addEventListener("resize",q);if(window.visualViewport)visualViewport.addEventListener("resize",q);u()})();
-</script>
 </body>
 </html>
