@@ -1517,5 +1517,41 @@ ss.forEach(function(s){s.addEventListener("click",function(){if(window.matchMedi
   g.addEventListener("click",function(e){if(window.matchMedia("(hover:hover) and (pointer:fine)").matches)return;var t=e.target.closest&&e.target.closest(".tile");if(!t)return;
     if(cur)cur.classList.remove("tap");void t.offsetWidth;t.classList.add("tap");cur=t;clearTimeout(tm);tm=setTimeout(function(){t.classList.remove("tap");if(cur===t)cur=null},1400)});
 })();</script>
+<style id="s37-fixes">
+/* desktop: hero copy aligned with the logo instead of floating in the middle */
+@media(min-width:1101px){
+  .beats .beat .wrap{width:100%}
+}
+/* tablet/mobile cards: let the visual take its own height so it can't spill over the number and the title */
+@media(max-width:780px){
+  #process .viz{height:auto;min-height:0;margin:2px 0 18px;max-width:440px}
+  #process .viz .vcap{margin-top:12px}
+  #process .tst.v2{gap:8px}
+}
+</style>
+<script id="s37-fit">
+/* shrink the green highlight box to the real width of its text lines */
+(function(){
+  function fit(){
+    var list=document.querySelectorAll('.beat h1 em');
+    for(var i=0;i<list.length;i++){
+      var em=list[i];
+      em.style.width='';
+      if(!em.offsetParent)continue;
+      var t=em.style.transform;em.style.transform='none';
+      var r=document.createRange();r.selectNodeContents(em);
+      var q=r.getClientRects(),w=0;
+      for(var k=0;k<q.length;k++){if(q[k].width>w)w=q[k].width}
+      em.style.transform=t;
+      var cs=getComputedStyle(em);var pad=cs.boxSizing==='border-box'?(parseFloat(cs.paddingLeft)||0)+(parseFloat(cs.paddingRight)||0)+(parseFloat(cs.borderLeftWidth)||0)+(parseFloat(cs.borderRightWidth)||0):0;
+      if(w>0&&window.innerWidth>780)em.style.width=Math.ceil(w+pad+2)+'px';
+    }
+  }
+  var raf;function req(){cancelAnimationFrame(raf);raf=requestAnimationFrame(fit)}
+  window.addEventListener('resize',req);window.addEventListener('load',req);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(req);
+  req();
+})();
+</script>
 </body>
 </html>
