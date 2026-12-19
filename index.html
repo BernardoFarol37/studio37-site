@@ -321,7 +321,14 @@ details .a{padding:0 40px 30px 0;max-width:70ch;color:rgba(239,233,221,.8)}
 #contact .wrap{padding-top:0;padding-bottom:0}
 .cgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
 #contact h2{font-size:clamp(56px,8vw,128px);max-width:none}
-.soc{display:flex;gap:6px;margin:22px 0 0 -11px}
+.crows{display:grid;gap:10px;margin:22px 0 0}
+.crow{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none;font-size:16px;font-weight:500;width:max-content;max-width:100%}
+.crow i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(63,224,160,.28);transition:background .25s,transform .25s;flex:none}
+.crow svg{width:20px;height:20px;fill:currentColor}
+.crow:hover i{background:rgba(63,224,160,.5);transform:translateY(-2px)}
+.crow span{border-bottom:1px solid transparent;transition:border-color .25s}
+.crow:hover span{border-color:currentColor}
+.soc{display:flex;gap:6px;margin:14px 0 0 -11px}
 .soc a{width:46px;height:46px;border:0;display:grid;place-items:center;color:inherit;border-radius:50%;transition:background .25s,transform .25s}
 .soc a:hover{background:rgba(63,224,160,.35);transform:translateY(-2px)}
 .soc a.soon{opacity:.4}
@@ -501,7 +508,8 @@ main{overflow-x:clip}
   .cgrid>div:first-child h2{grid-column:1/-1}
   .cgrid>div:first-child .sub{grid-column:1;grid-row:2/span 2}
   .cgrid>div:first-child .who{grid-column:2;grid-row:2;margin-top:28px;max-width:none}
-  .cgrid>div:first-child .soc{grid-column:2;grid-row:3;margin-top:18px}
+  .cgrid>div:first-child .crows{grid-column:2;grid-row:3;margin-top:18px}
+  .cgrid>div:first-child .soc{grid-column:2;grid-row:4;margin-top:8px}
   .two{grid-template-columns:1fr 1fr}
   .checks{grid-template-columns:repeat(3,1fr)}
 }
@@ -1231,8 +1239,10 @@ footer .meta .prv{color:inherit;text-decoration:none;opacity:.8;white-space:nowr
       <h2>Get in <em>touch</em></h2>
       <p class="sub">Tell us what you sell and what you need next. We'll tell you where we would start.</p>
       <div class="who"><img loading="lazy" decoding="async" src="img/me_s.webp" alt="" width="72" height="72"><span><b>Bernardo, founder</b>You'll talk to Bernardo directly, not an account manager.</span></div>
-      <p style="margin:18px 0 0;font-size:15px"><a href="https://wa.me/351935769572" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px">WhatsApp: +351 935 769 572</a></p>
-      <p style="margin:8px 0 0;font-size:15px"><a href="mailto:hello@studio37.marketing" style="color:inherit;text-decoration:underline;text-underline-offset:3px">hello@studio37.marketing</a></p>
+      <div class="crows">
+        <a class="crow" href="https://wa.me/351935769572" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.300-.180-3 .790.800-2.900-.200-.300A8.200 8.200 0 1 1 12 20.200zm4.500-6.150c-.250-.120-1.460-.720-1.690-.800-.230-.080-.390-.120-.560.120-.160.250-.640.800-.780.970-.140.160-.290.180-.540.060-.250-.120-1.040-.380-1.980-1.220-.730-.650-1.230-1.460-1.370-1.700-.140-.250-.020-.380.110-.500.110-.110.250-.290.370-.430.120-.140.160-.250.250-.410.080-.160.040-.310-.020-.430-.060-.120-.560-1.340-.760-1.840-.200-.480-.410-.420-.560-.420h-.480c-.160 0-.430.060-.660.310-.230.250-.860.840-.860 2.050s.880 2.380 1 2.540c.120.160 1.740 2.650 4.210 3.720.590.250 1.050.400 1.410.520.590.190 1.130.160 1.550.100.470-.070 1.460-.600 1.660-1.170.200-.580.200-1.070.140-1.170-.060-.100-.220-.160-.470-.290z"/></svg></i><span>+351 935 769 572</span></a>
+        <a class="crow" href="mailto:hello@studio37.marketing"><i><svg viewBox="0 0 24 24"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v.5l8 5 8-5V7zm16 3-8 5-8-5v7h16z"/></svg></i><span>hello@studio37.marketing</span></a>
+      </div>
       <div class="soc" id="soc"></div>
     </div>
     <form id="cform" class="rv-t" novalidate>
