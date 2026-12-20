@@ -1100,6 +1100,9 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:500;text-tran
 @media(min-width:901px){#process .split{grid-template-columns:minmax(360px,.95fr) 2fr;gap:72px}#process .split .l h2{font-size:clamp(40px,4.3vw,68px);overflow-wrap:anywhere}#process .split .l h2 em{font-size:.78em;display:inline-block;max-width:100%}}
 
 h1 em,h2 em,h3 em,.tres{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+
+/* sec-h: fill the row beside/under the headline */
+@media(min-width:781px){.sec-h{display:grid;grid-template-columns:1fr;gap:26px}.sec-h .shp{display:grid;grid-template-columns:1fr 1.5fr;gap:12px 56px;align-items:start;max-width:980px}.sec-h .shp p{max-width:none;margin:0!important}.sec-h .shp p:first-child{color:var(--ink);font-weight:500}}
 </style>
 </head>
 <body>
