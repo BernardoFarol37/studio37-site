@@ -1086,6 +1086,15 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:500;text-tran
 #process .deck{perspective:none}
 #process .mod{transform:none!important;backface-visibility:visible}
 @media(max-width:780px){#process .mod{--top:70px}}
+
+/* inline case slider: visible progress bar + padding on snap */
+.case{scroll-padding-left:20px}
+.cprog{display:none}
+@media(max-width:860px){
+  .case{scrollbar-width:none}.case::-webkit-scrollbar{display:none}
+  .cprog{display:block;height:3px;margin:-8px 20px 22px;background:rgba(239,233,221,.2);position:relative}
+  .cprog i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(var(--pg,.1));box-shadow:0 0 10px rgba(63,224,160,.65)}
+}
 </style>
 </head>
 <body>
@@ -1793,6 +1802,17 @@ ss.forEach(function(s){s.addEventListener("click",function(){if(window.matchMedi
   }
   function kick(){if(!raf)raf=requestAnimationFrame(run)}
   window.addEventListener("scroll",kick,{passive:true});window.addEventListener("resize",kick);kick();setTimeout(kick,600);
+})();
+</script>
+<script>
+(function(){
+  [].slice.call(document.querySelectorAll(".case")).forEach(function(c){
+    var b=document.createElement("div");b.className="cprog";b.setAttribute("aria-hidden","true");b.innerHTML="<i></i>";c.parentNode.insertBefore(b,c.nextSibling);
+    var raf=0;function run(){raf=0;var m=c.scrollWidth-c.clientWidth;b.firstChild.style.setProperty("--pg",(m>0?Math.max(.1,c.scrollLeft/m):1).toFixed(3))}
+    function q(){if(!raf)raf=requestAnimationFrame(run)}
+    c.addEventListener("scroll",q,{passive:true});window.addEventListener("resize",q);q();
+    var d=c.closest("details");if(d)d.addEventListener("toggle",function(){setTimeout(q,60)});
+  });
 })();
 </script>
 </body>
