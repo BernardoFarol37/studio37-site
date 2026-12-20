@@ -1062,6 +1062,30 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:500;text-tran
   #process .mod{--top:112px}
 }
 @media(prefers-reduced-motion:reduce){#process .mod{transform:none}.tl .fill,.tl .tip{transition:none}}
+
+/* highlight font everywhere */
+.subh em,.vh em,h3 em{font-family:var(--serif)!important;font-style:italic!important;font-weight:500!important;text-transform:none!important;letter-spacing:-.01em;font-size:1.06em;line-height:1.02;padding:.02em .16em .09em .12em;transform:rotate(-1deg);display:inline-block}
+/* gallery progress bar, more visible */
+@media(max-width:760px){
+  .bprog{height:3px!important;margin:16px 20px 0!important;background:rgba(239,233,221,.2)!important;overflow:visible!important}
+  .bprog i{height:3px!important;box-shadow:0 0 10px rgba(63,224,160,.65)}
+}
+/* lightbox progress bar */
+.lbx .lbp{height:2px;margin:0 16px;background:rgba(239,233,221,.16);position:relative}
+.lbx .lbp i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(var(--pg,.1));transition:transform .4s ease;box-shadow:0 0 8px rgba(63,224,160,.6)}
+
+/* simple tap ring */
+.board .grid .tile.tap{animation:none!important;outline:0!important}
+.board .grid .tile.tap .play{animation:none!important}
+.board .grid .tile{position:relative}
+.board .grid .tile::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;box-shadow:inset 0 0 0 2px var(--accent);opacity:0;transition:opacity .5s ease}
+.board .grid .tile.tap::after{opacity:1;transition:opacity .12s ease}
+
+/* method: back to simple stack, numbering stays */
+.tl,.tlm{display:none!important}
+#process .deck{perspective:none}
+#process .mod{transform:none!important;backface-visibility:visible}
+@media(max-width:780px){#process .mod{--top:70px}}
 </style>
 </head>
 <body>
@@ -1587,7 +1611,7 @@ function T(s){var l=document.documentElement.lang,i=l==="pt"?0:l==="es"?1:-1;ret
   function show(i){if(!box)return;i=Math.max(0,Math.min(list.length-1,i));idx=i;zoom(false);
     var s=list[i],full=(s.currentSrc||s.src).replace("/k/","/kf/");
     img.style.opacity=0;var n=new Image();n.onload=function(){if(idx!==i)return;img.src=full;img.alt=s.alt||"";img.style.opacity=1};n.onerror=function(){img.src=s.currentSrc||s.src;img.style.opacity=1};n.src=full;
-    cnt.textContent=(i+1)+" / "+list.length;
+    cnt.textContent=(i+1)+" / "+list.length;box.querySelector(".lbp i").style.setProperty("--pg",((i+1)/list.length).toFixed(3));
     ths.forEach(function(t,k){t.classList.toggle("on",k===i);if(k===i)try{t.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}catch(e){}});
     box.querySelector(".pv").disabled=i===0;box.querySelector(".nx").disabled=i===list.length-1}
   function close(){if(!box)return;document.removeEventListener("keydown",key);box.remove();box=null;document.documentElement.style.overflow=""}
@@ -1596,7 +1620,7 @@ function T(s){var l=document.documentElement.lang,i=l==="pt"?0:l==="es"?1:-1;ret
     var im=e.target.closest&&e.target.closest(".case img");if(!im)return;
     list=[].slice.call(im.parentNode.querySelectorAll("img"));
     box=document.createElement("div");box.className="lbx";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");
-    box.innerHTML='<div class="bar2"><span class="cntx"></span><button type="button" class="cl">Close</button></div><div class="stg"><img alt=""></div><div class="ths"></div><div class="nav"><button type="button" class="pv">Prev</button><span class="hn"></span><button type="button" class="nx">Next</button></div>';
+    box.innerHTML='<div class="bar2"><span class="cntx"></span><button type="button" class="cl">Close</button></div><div class="lbp"><i></i></div><div class="stg"><img alt=""></div><div class="ths"></div><div class="nav"><button type="button" class="pv">Prev</button><span class="hn"></span><button type="button" class="nx">Next</button></div>';
     document.body.appendChild(box);document.documentElement.style.overflow="hidden";
     stg=box.querySelector(".stg");img=stg.querySelector("img");cnt=box.querySelector(".cntx");
     var tr=box.querySelector(".ths");ths=list.map(function(s,k){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Image "+(k+1));var m=document.createElement("img");m.alt="";m.src=s.currentSrc||s.src;b.appendChild(m);b.onclick=function(){show(k)};tr.appendChild(b);return b});
