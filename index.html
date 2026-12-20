@@ -1171,6 +1171,9 @@ header.open::after{content:"";position:fixed;left:0;right:0;top:60px;bottom:0;ba
 @media(max-width:700px){html[lang=pt] .beat h1 .l1,html[lang=es] .beat h1 .l1{display:block}html[lang=pt] .beat h1 .en{display:block;font-size:.84em}html[lang=es] .beat h1 .en{display:block;font-size:.9em}}
 @media(min-width:701px) and (max-width:1200px){html[lang=pt] .beat h1 .en,html[lang=es] .beat h1 .en{display:block;font-size:.86em}html[lang=pt] .beat h1 .l1,html[lang=es] .beat h1 .l1{display:block}}
 </style>
+<style>/* round-17: phones, nothing is written to the sticky cards while scrolling */
+@media(max-width:780px){#process .mod{opacity:1!important;will-change:auto}#process .mod::after{display:none}}
+</style>
 </head>
 <body>
 <div id="bar" aria-hidden="true"></div>
@@ -1732,7 +1735,7 @@ function T(s){var l=document.documentElement.lang,i=l==="pt"?0:l==="es"?1:-1;ret
 <script>
 (function(){var ms=[].slice.call(document.querySelectorAll("#process .mod"));if(!ms.length)return;
   ms.forEach(function(m,i){m.classList.add("open");m.style.setProperty("--i",i);m.style.setProperty("--r",ms.length-1-i);var n=m.querySelector(".n");if(n){m.setAttribute("data-n",n.textContent.trim());var s=document.createElement("small");s.textContent="/ 0"+ms.length;n.appendChild(s)}});
-  var raf=0;function run(){raf=0;for(var i=0;i<ms.length;i++){var a=ms[i].getBoundingClientRect(),cv=0;if(i<ms.length-1){var b=ms[i+1].getBoundingClientRect();cv=Math.max(0,Math.min(1,(a.bottom-b.top)/Math.max(1,a.height)))}ms[i].style.setProperty("--cv",cv.toFixed(3))}}
+  var raf=0;function run(){raf=0;if(window.innerWidth<781)return;for(var i=0;i<ms.length;i++){var a=ms[i].getBoundingClientRect(),cv=0;if(i<ms.length-1){var b=ms[i+1].getBoundingClientRect();cv=Math.max(0,Math.min(1,(a.bottom-b.top)/Math.max(1,a.height)))}ms[i].style.setProperty("--cv",cv.toFixed(3))}}
   var deck=ms[0].parentNode,stops=[],sec=document.getElementById("process"),lead=sec.querySelector(".l"),tail=sec.querySelector("p.pick");
   function eq(){var h=0;ms.forEach(function(m){m.style.minHeight=""});ms.forEach(function(m){h=Math.max(h,m.offsetHeight)});ms.forEach(function(m){m.style.minHeight=h+"px"});
     var PH=window.innerWidth<781;stops.forEach(function(s){s.remove()});stops=[];window.__proc=null;if(!PH)return;
@@ -1905,7 +1908,7 @@ ss.forEach(function(s){s.addEventListener("click",function(){if(window.matchMedi
   deck.insertBefore(tm,deck.firstChild);
   var cb=tm.querySelector(".tcp b"),cs=tm.querySelector(".tcp span"),raf=0,last=-1,lastLang="";
   function topLine(){var m=ms[0];return parseFloat(getComputedStyle(m).top)||112}
-  function run(){raf=0;
+  function run(){raf=0;if(window.innerWidth<781)return;
     var T=topLine(),vh=window.innerHeight,reached=[],cur=0,sum=0;
     var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
     ms.forEach(function(m,i){var r=m.getBoundingClientRect();
