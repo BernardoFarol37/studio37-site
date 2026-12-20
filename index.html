@@ -1222,6 +1222,15 @@ html.snapM{scroll-snap-type:y mandatory}
 }
 </style>
 <style>html[lang=en] .trl[data-o=en],html[lang=pt] .trl[data-o=pt],html[lang=es] .trl[data-o=es]{display:none}</style>
+<style>/* round-25: tablet widths (781-1100): text blocks use the width they have */
+@media(min-width:781px) and (max-width:1100px){
+p.core{max-width:640px}
+#work h2+p{max-width:600px}
+.sec-h .shp{grid-template-columns:1fr;gap:10px;max-width:640px}
+#process .l p,#faq .l p{max-width:520px}
+#process .mod .viz{max-width:500px}
+}
+</style>
 </head>
 <body>
 <div id="bar" aria-hidden="true"></div>
