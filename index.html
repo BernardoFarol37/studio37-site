@@ -1192,6 +1192,15 @@ header.open::after{content:"";position:fixed;left:0;right:0;top:60px;bottom:0;ba
 <style>/* round-20: phones, stack is back; whole-pixel positions and no filters inside the sticky cards */
 @media(max-width:780px){#process .mod .viz>*,#process .mod .viz svg{filter:none!important;-webkit-filter:none!important}#process .mod{top:70px!important}}
 </style>
+<style>/* round-21: phones, method steps are a swipe row (same pattern as the testimonials); no sticky. Delete to restore the stack. */
+@media(max-width:780px){
+#process .deck{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -20px;padding:0 20px 6px!important;scroll-padding-left:20px;perspective:none}
+#process .deck::-webkit-scrollbar{display:none}
+#process .split{grid-template-columns:minmax(0,1fr)}#process .split>*{min-width:0}#process .deck{width:100vw;max-width:100vw;box-sizing:border-box}
+#process .deck>.stop,#process .deck>.tlm{display:none!important}
+#process .mod{position:relative!important;top:auto!important;flex:0 0 86%;margin:0!important;scroll-snap-align:start}
+}
+</style>
 </head>
 <body>
 <div id="bar" aria-hidden="true"></div>
