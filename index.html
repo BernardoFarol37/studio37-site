@@ -1166,26 +1166,6 @@ header.open .burger{border-color:var(--accent)}
 header.open .burger::before,header.open .burger::after{background:var(--accent)}
 }
 </style>
-<style>/* round-11: full-height menu */
-.mfoot{display:none}
-@media(max-width:780px){
-nav.main{height:calc(100vh - 60px);height:calc(100dvh - 60px);max-height:none;padding:14px 28px 28px;justify-content:flex-start;position:absolute;overflow:hidden;
-background:radial-gradient(120% 60% at 100% 0%,rgba(62,224,160,.16),transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 56px),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 56px),#08100d;border-bottom:0;box-shadow:none}
-header.open nav.main{animation:mrev .5s cubic-bezier(.2,.7,.2,1) both}
-@keyframes mrev{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
-header.open nav.main>a{animation:mup .55s cubic-bezier(.2,.7,.2,1) both}
-header.open nav.main>a:nth-child(1){animation-delay:.12s}header.open nav.main>a:nth-child(2){animation-delay:.17s}header.open nav.main>a:nth-child(3){animation-delay:.22s}header.open nav.main>a:nth-child(4){animation-delay:.27s}header.open nav.main>a:nth-child(5){animation-delay:.32s}header.open nav.main>a:nth-child(6){animation-delay:.4s}
-@keyframes mup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-nav.main a{font-size:clamp(36px,10.5vw,52px);padding:clamp(14px,2.6vh,22px) 0}
-nav.main a.navcta{font-size:clamp(28px,8vw,36px);margin-top:clamp(14px,3vh,28px)}
-.mfoot{display:block;position:relative;margin-top:auto;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);animation:mup .6s .5s cubic-bezier(.2,.7,.2,1) both}
-.mfoot .mfk{display:block;font:600 10px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
-nav.main .mfoot a.mm{display:block;border:0;padding:0;font:500 17px/1.2 var(--body);letter-spacing:.01em;text-transform:none;color:var(--ink);animation:none;counter-increment:none}
-nav.main .mfoot a.mm::before,nav.main .mfoot a.mm::after{content:none}
-.mfoot .m37{position:absolute;right:-6px;bottom:-14px;font:400 120px/1 var(--display);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.1);pointer-events:none}
-html:has(header.open){overflow:hidden}
-}
-</style>
 </head>
 <body>
 <div id="bar" aria-hidden="true"></div>
@@ -1202,7 +1182,6 @@ html:has(header.open){overflow:hidden}
       <a href="#process"><span class="en">Method</span></a>
       <a href="#faq">FAQ</a>
       <a href="#contact" class="navcta"><span class="en">Contact</span></a>
-      <div class="mfoot"><span class="mfk">Reply within 24 hours</span><a class="mm" href="mailto:hello@studio37.marketing">hello@studio37.marketing</a><span class="m37" aria-hidden="true">37</span></div>
     </nav>
     <button type="button" class="burger" aria-label="Menu" aria-expanded="false"></button>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="pt" aria-pressed="false">PT</button><button type="button" data-l="es" aria-pressed="false">ES</button></div>
