@@ -1154,6 +1154,8 @@ section.block{overflow-x:clip}
 header.open nav.main{animation:mnav .22s ease-out both}
 @keyframes mnav{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 nav.main a.navcta{color:var(--accent)}
+header.open::after{content:"";position:fixed;left:0;right:0;top:60px;bottom:0;background:rgba(3,7,5,.66);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);z-index:-1;animation:mfade .25s ease-out both}
+@keyframes mfade{from{opacity:0}to{opacity:1}}
 }
 </style>
 </head>
@@ -1484,7 +1486,7 @@ var CONTACT = { whatsapp: "351935769572", facebook: "https://www.facebook.com/st
     ib.addEventListener("click",function(){if(!vv.getAttribute("src"))vv.src="img/intro.mp4";vin.classList.remove("end");vb.hidden=false;document.documentElement.classList.add("vopen");document.addEventListener("keydown",vkey);var p=vv.play();if(p&&p.catch)p.catch(function(){});vb.querySelector(".vx").focus()});
     vb.addEventListener("click",function(e){if(e.target===vb||(e.target.closest&&e.target.closest(".vx,.vcta a")))vclose()});
     vv.addEventListener("ended",function(){vin.classList.add("end")});vv.addEventListener("play",function(){vin.classList.remove("end")})}
-  var bg=document.querySelector(".burger"),hd=document.querySelector("header");if(bg){bg.addEventListener("click",function(){var o=hd.classList.toggle("open");bg.setAttribute("aria-expanded",o)});[].slice.call(document.querySelectorAll("nav.main a")).forEach(function(a){a.addEventListener("click",function(){hd.classList.remove("open");bg.setAttribute("aria-expanded","false")})})}
+  var bg=document.querySelector(".burger"),hd=document.querySelector("header");if(bg){hd.addEventListener("click",function(e){if(e.target===hd){hd.classList.remove("open");bg.setAttribute("aria-expanded","false")}});bg.addEventListener("click",function(){var o=hd.classList.toggle("open");bg.setAttribute("aria-expanded",o)});[].slice.call(document.querySelectorAll("nav.main a")).forEach(function(a){a.addEventListener("click",function(){hd.classList.remove("open");bg.setAttribute("aria-expanded","false")})})}
   var soc=document.getElementById("soc");
   ["facebook","instagram","linkedin"].forEach(function(k){
     var a=document.createElement("a"),u=CONTACT[k];a.href=u||"#contact";a.setAttribute("aria-label",k.charAt(0).toUpperCase()+k.slice(1)+(u?"":" (link coming soon)"));
