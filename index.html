@@ -1212,7 +1212,9 @@ html.snapM{scroll-snap-type:y mandatory}
 </style>
 <style>/* round-24: phones, a quiet progress line under the method card */
 @media(max-width:780px){
-#process .pgi{position:absolute;left:0;right:0;top:calc(var(--ch,480px) + 16px);display:flex;align-items:center;gap:6px}
+#process .pgi{position:absolute;left:-20px;right:-20px;top:calc(var(--ch,480px) + 2px);padding:14px 20px 12px;display:flex;align-items:center;gap:6px;z-index:5;background:var(--pbg,#0A1410)}
+#process .pgi::after{content:"";position:absolute;left:0;right:0;top:100%;height:115vh;background:var(--pbg,#0A1410);transition:opacity .25s}
+#process .pgi.end::after{opacity:0}
 #process .pgi i{flex:1;height:2px;background:var(--line);transition:background .3s}
 #process .pgi i.on{background:var(--accent)}
 #process .pgi b{flex:none;width:8px;height:8px;margin:-4px 2px 0 8px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);transition:opacity .3s}
