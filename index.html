@@ -1237,6 +1237,13 @@ p.core{max-width:640px}
 #process .live .viz{transform:none}
 }
 </style>
+<style>/* round-26: wide phone layout (521-780): card visuals use the full card width */
+@media(min-width:521px) and (max-width:780px){
+#process .mod .viz{max-width:none!important;width:100%;height:auto!important;min-height:0}
+#process .mod .viz>*{width:100%}
+#process .mod .viz .fun{max-width:none}
+}
+</style>
 </head>
 <body>
 <div id="bar" aria-hidden="true"></div>
