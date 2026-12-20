@@ -1189,6 +1189,9 @@ header.open::after{content:"";position:fixed;left:0;right:0;top:60px;bottom:0;ba
 <style>/* round-18: phones, flat sticky cards and no entry animation inside them */
 @media(max-width:780px){#process .deck{perspective:none}#process .mod{transform:none!important;-webkit-transform:none!important;will-change:auto!important;backface-visibility:visible;-webkit-backface-visibility:visible;box-shadow:none}#process .mod .viz,#process .live .viz{transform:none!important}#process .mod .viz *,#process .mod .viz *::before,#process .mod .viz *::after{transition:none!important}}
 </style>
+<style>/* round-19: phones, method cards scroll as a plain list (no sticky stack). Delete this block to restore the stack. */
+@media(max-width:780px){#process .mod{position:relative!important;top:auto!important;margin-bottom:16px!important}}
+</style>
 </head>
 <body>
 <div id="bar" aria-hidden="true"></div>
