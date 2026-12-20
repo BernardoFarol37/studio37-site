@@ -1192,7 +1192,9 @@ header.open::after{content:"";position:fixed;left:0;right:0;top:60px;bottom:0;ba
 <style>/* round-22: phones, method = one pinned block; each card slides up over the last with its own transition */
 @media(max-width:780px){
 #process .deck{position:relative;display:block;padding-top:0!important}
-#process .pin{position:-webkit-sticky;position:sticky;top:70px;height:var(--ch,480px)}
+#process .pin{position:absolute;left:0;right:0;top:0;height:var(--ch,480px);z-index:2}
+#process .pin.fix{position:fixed;top:70px;left:var(--dl,20px);right:auto;width:var(--dw,350px)}
+#process .pin.post{top:auto;bottom:0}
 #process .pin .mod{position:absolute!important;left:0;right:0;top:0!important;margin:0!important;
   transform:translate3d(0,105vh,0)!important;-webkit-transform:translate3d(0,105vh,0)!important;
   transition:transform .55s cubic-bezier(.22,.8,.24,1);will-change:transform!important;box-shadow:0 -14px 30px rgba(4,10,8,.55)}
@@ -1774,8 +1776,8 @@ function T(s){var l=document.documentElement.lang,i=l==="pt"?0:l==="es"?1:-1;ret
     if(!pin){pin=document.createElement("div");pin.className="pin";deck.insertBefore(pin,ms[0]);ms.forEach(function(m){pin.appendChild(m);m.classList.remove("live")});ms[0].classList.add("in","live")}
     var ch=0;ms.forEach(function(m){ch=Math.max(ch,parseFloat(m.style.minHeight)||m.offsetHeight)});
     S=Math.round(Math.max(300,Math.min(520,window.innerHeight*.6)));
-    deck.style.setProperty("--ch",ch+"px");deck.style.height=(ch+(ms.length-1)*S+Math.round(S*.5))+"px";cur=-1;pinRun()}
-  function pinRun(){if(!pin)return;var t=deck.getBoundingClientRect().top,i=Math.max(0,Math.min(ms.length-1,Math.floor((70-t+S*.35)/S)));
+    CH=ch;DH=ch+(ms.length-1)*S+Math.round(S*.5);deck.style.setProperty("--ch",ch+"px");deck.style.height=DH+"px";var dr=deck.getBoundingClientRect();deck.style.setProperty("--dl",dr.left+"px");deck.style.setProperty("--dw",dr.width+"px");cur=-1;pst="x";pinRun()}
+  var pst="",DH=0,CH=0;function pinRun(){if(!pin)return;var t=deck.getBoundingClientRect().top,st=t>70?"":(t+DH-CH>=70?"fix":"post");if(st!==pst){pst=st;pin.classList.toggle("fix",st==="fix");pin.classList.toggle("post",st==="post")}var i=Math.max(0,Math.min(ms.length-1,Math.floor((70-t+S*.35)/S)));
     if(i===cur)return;cur=i;ms.forEach(function(m,k){m.classList.toggle("in",k<=i);if(k===i)m.classList.add("live")})}
   window.addEventListener("scroll",pinRun,{passive:true});
   function q(){if(!raf)raf=requestAnimationFrame(run)}window.addEventListener("scroll",q,{passive:true});var lw=window.innerWidth;window.addEventListener("resize",function(){if(window.innerWidth===lw){q();return}lw=window.innerWidth;setTimeout(function(){eq();pinSet();q()},60)});window.addEventListener("load",function(){eq();pinSet()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){eq();pinSet();q()});eq();pinSet();run()
