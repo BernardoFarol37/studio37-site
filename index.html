@@ -1033,6 +1033,35 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:500;text-tran
 /* contact time */
 #cform .checks.t{grid-template-columns:repeat(2,minmax(0,1fr))}
 #timenote{padding:10px 0 8px;border:0;border-bottom:1px solid var(--line);margin-top:16px;font-style:italic}
+
+/* method journey: timeline + depth */
+#process .deck{perspective:1500px;perspective-origin:50% 30%}
+#process .mod{transform-origin:50% 0;transform:translate3d(0,0,calc(var(--cv,0)*-90px)) rotateX(calc(var(--en,0)*-9deg + var(--cv,0)*5deg)) scale(calc(1 - var(--cv,0)*.05));backface-visibility:hidden}
+#process .mod::before{transition:-webkit-text-stroke-color .6s}
+#process .mod.on::before{-webkit-text-stroke-color:rgba(63,224,160,.34)}
+.tl{margin-top:44px;position:relative;list-style:none;padding:0;--H:192px;display:none}
+@media(min-width:781px){.tl{display:block}}
+.tl::before{content:"";position:absolute;left:4px;top:8px;height:var(--H);width:1px;background:var(--line)}
+.tl .fill{position:absolute;left:4px;top:8px;width:1px;height:calc(var(--p,0)*var(--H));background:var(--accent);box-shadow:0 0 10px rgba(63,224,160,.55)}
+.tl .tip{position:absolute;left:-1px;top:calc(8px + var(--p,0)*var(--H) - 5px);width:11px;height:11px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:translateY(-3px) rotate(45deg) scale(.7);transform-origin:50% 50%;filter:drop-shadow(0 0 6px rgba(63,224,160,.7))}
+.tl li{height:32px;display:flex;align-items:center;gap:18px;padding-left:0;font:500 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);transition:color .4s}
+.tl li i{flex:none;width:9px;height:9px;border:1px solid var(--mute);background:#0c1713;transform:rotate(45deg) scale(.8);transition:all .4s}
+.tl li b{font:400 13px/1 var(--display);letter-spacing:.04em;opacity:.7}
+.tl li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:26ch}
+.tl li.on{color:rgba(239,233,221,.8)}.tl li.on i{background:var(--accent);border-color:var(--accent);transform:rotate(45deg) scale(1)}
+.tl li.cur{color:var(--accent)}.tl li.cur b{opacity:1}
+.tlm{display:none}
+@media(max-width:780px){
+  .tlm{display:block;position:sticky;top:58px;z-index:30;margin:0 0 12px;padding:10px 0 8px;background:#0a1410;box-shadow:0 10px 14px -6px #0a1410}
+  .tlm .tcp{display:flex;justify-content:space-between;gap:10px;font:500 10px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+  .tlm .tcp b{color:var(--accent);font-weight:600;white-space:nowrap;flex:none}.tlm .tcp span{background:none!important;color:var(--ink)!important;padding:0!important;border:0!important;font:inherit;letter-spacing:inherit;text-align:right;min-width:0;display:block;box-shadow:none!important}.tlm .tcp span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tlm .tbr{position:relative;height:2px;margin-top:10px;background:var(--line)}
+  .tlm .tbr i{position:absolute;left:0;top:0;height:2px;width:calc(var(--p,0)*100%);background:var(--accent);box-shadow:0 0 8px rgba(63,224,160,.6)}
+  .tlm .tbr u{position:absolute;top:-4px;left:calc(var(--p,0)*100%);width:9px;height:9px;border-top:2px solid var(--accent);border-right:2px solid var(--accent);transform:translateX(-7px) rotate(45deg)}
+  .tlm .tbr s{position:absolute;top:-2px;width:1px;height:6px;background:var(--line)}
+  #process .mod{--top:112px}
+}
+@media(prefers-reduced-motion:reduce){#process .mod{transform:none}.tl .fill,.tl .tip{transition:none}}
 </style>
 </head>
 <body>
@@ -1706,6 +1735,41 @@ ss.forEach(function(s){s.addEventListener("click",function(){if(window.matchMedi
     var m=g.scrollWidth-g.clientWidth;bar.firstChild.style.setProperty("--pg",(m>0?Math.max(.08,g.scrollLeft/m):1).toFixed(3))}
   function q(){if(!raf)raf=requestAnimationFrame(run)}
   g.addEventListener("scroll",q,{passive:true});window.addEventListener("resize",q);q();setTimeout(q,600)})();
+</script>
+<script>
+(function(){
+  var sec=document.getElementById("process");if(!sec)return;
+  var deck=sec.querySelector(".deck"),ms=[].slice.call(deck.querySelectorAll(".mod")),L=sec.querySelector(".split .l");
+  if(!deck||!ms.length||!L)return;
+  function lab(m){var h=m.querySelector("h3");return h?h.textContent.replace(/\s+/g," ").trim():""}
+  var tl=document.createElement("ol");tl.className="tl";tl.setAttribute("aria-hidden","true");
+  tl.innerHTML='<div class="fill"></div><div class="tip"></div>'+ms.map(function(m,i){return '<li><i></i><b>0'+(i+1)+'</b><span></span></li>'}).join("");
+  L.appendChild(tl);
+  var lis=[].slice.call(tl.querySelectorAll("li"));
+  var tm=document.createElement("div");tm.className="tlm";tm.setAttribute("aria-hidden","true");
+  tm.innerHTML='<div class="tcp"><b></b><span></span></div><div class="tbr"><i></i><u></u>'+ms.map(function(m,i){return i?'<s style="left:'+(i/(ms.length-1)*100)+'%"></s>':""}).join("")+'</div>';
+  deck.insertBefore(tm,deck.firstChild);
+  var cb=tm.querySelector(".tcp b"),cs=tm.querySelector(".tcp span"),raf=0,last=-1,lastLang="";
+  function topLine(){var m=ms[0];return parseFloat(getComputedStyle(m).top)||112}
+  function run(){raf=0;
+    var T=topLine(),vh=window.innerHeight,reached=[],cur=0,sum=0;
+    var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+    ms.forEach(function(m,i){var r=m.getBoundingClientRect();
+      var en=Math.max(0,Math.min(1,(r.top-T)/(vh*.55)));
+      if(!rm)m.style.setProperty("--en",en.toFixed(3));
+      var rc=Math.max(0,Math.min(1,1-(r.top-T)/(r.height*.7)));reached.push(rc);sum+=rc;
+      m.classList.toggle("on",rc>.85)});
+    ms.forEach(function(m,i){if(reached[i]>.5)cur=i});
+    var p=Math.max(0,Math.min(1,(sum-1)/(ms.length-1)));
+    tl.style.setProperty("--p",p.toFixed(4));tm.style.setProperty("--p",p.toFixed(4));
+    var lang=document.documentElement.lang;
+    if(cur!==last||lang!==lastLang){last=cur;lastLang=lang;
+      lis.forEach(function(li,i){li.classList.toggle("on",i<=cur);li.classList.toggle("cur",i===cur);li.querySelector("span").textContent=lab(ms[i])});
+      cb.textContent="0"+(cur+1)+" / 0"+ms.length;cs.textContent=lab(ms[cur])}
+  }
+  function kick(){if(!raf)raf=requestAnimationFrame(run)}
+  window.addEventListener("scroll",kick,{passive:true});window.addEventListener("resize",kick);kick();setTimeout(kick,600);
+})();
 </script>
 </body>
 </html>
