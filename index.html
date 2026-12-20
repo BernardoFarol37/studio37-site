@@ -1189,8 +1189,8 @@ header.open::after{content:"";position:fixed;left:0;right:0;top:60px;bottom:0;ba
 <style>/* round-18: phones, flat sticky cards and no entry animation inside them */
 @media(max-width:780px){#process .deck{perspective:none}#process .mod{transform:none!important;-webkit-transform:none!important;will-change:auto!important;backface-visibility:visible;-webkit-backface-visibility:visible;box-shadow:none}#process .mod .viz,#process .live .viz{transform:none!important}#process .mod .viz *,#process .mod .viz *::before,#process .mod .viz *::after{transition:none!important}}
 </style>
-<style>/* round-19: phones, method cards scroll as a plain list (no sticky stack). Delete this block to restore the stack. */
-@media(max-width:780px){#process .mod{position:relative!important;top:auto!important;margin-bottom:16px!important}}
+<style>/* round-20: phones, stack is back; whole-pixel positions and no filters inside the sticky cards */
+@media(max-width:780px){#process .mod .viz>*,#process .mod .viz svg{filter:none!important;-webkit-filter:none!important}#process .mod{top:70px!important}}
 </style>
 </head>
 <body>
@@ -1756,12 +1756,12 @@ function T(s){var l=document.documentElement.lang,i=l==="pt"?0:l==="es"?1:-1;ret
   var raf=0;function run(){raf=0;if(window.innerWidth<781)return;for(var i=0;i<ms.length;i++){var a=ms[i].getBoundingClientRect(),cv=0;if(i<ms.length-1){var b=ms[i+1].getBoundingClientRect();cv=Math.max(0,Math.min(1,(a.bottom-b.top)/Math.max(1,a.height)))}ms[i].style.setProperty("--cv",cv.toFixed(3))}}
   var deck=ms[0].parentNode,stops=[],sec=document.getElementById("process"),lead=sec.querySelector(".l"),tail=sec.querySelector("p.pick");
   function eq(){var h=0;ms.forEach(function(m){m.style.minHeight=""});ms.forEach(function(m){h=Math.max(h,m.offsetHeight)});ms.forEach(function(m){m.style.minHeight=h+"px"});
-    var PH=window.innerWidth<781;stops.forEach(function(s){s.remove()});stops=[];window.__proc=null;if(!PH)return;
+    var PH=window.innerWidth<781;stops.forEach(function(s){s.remove()});stops=[];window.__proc=null;deck.style.paddingTop="";if(!PH)return;var dt=deck.getBoundingClientRect().top+window.scrollY,fr=Math.ceil(dt)-dt;if(fr>.01)deck.style.paddingTop=fr.toFixed(3)+"px";
     var nat=0,cs=getComputedStyle(ms[0]),base=parseFloat(cs.top)||70,step=0;
     ms.forEach(function(m,i){if(i>0){var s=document.createElement("i");s.className="stop";s.style.top=(nat-(base+i*step))+"px";deck.appendChild(s);stops.push(s)}
       nat+=h+parseFloat(getComputedStyle(m).marginBottom)});
     window.__proc=function(){var a=sec.getBoundingClientRect().top+window.scrollY-window.innerHeight*.62,b=tail.getBoundingClientRect().top+window.scrollY-110;return [a,b]}}
-  function q(){if(!raf)raf=requestAnimationFrame(run)}window.addEventListener("scroll",q,{passive:true});var lw=window.innerWidth;window.addEventListener("resize",function(){if(window.innerWidth===lw){q();return}lw=window.innerWidth;setTimeout(function(){eq();q()},60)});window.addEventListener("load",eq);eq();run()
+  function q(){if(!raf)raf=requestAnimationFrame(run)}window.addEventListener("scroll",q,{passive:true});var lw=window.innerWidth;window.addEventListener("resize",function(){if(window.innerWidth===lw){q();return}lw=window.innerWidth;setTimeout(function(){eq();q()},60)});window.addEventListener("load",eq);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){eq();q()});eq();run()
   if("IntersectionObserver" in window&&window.innerWidth>=781){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.55)e.target.classList.add("live");else if(e.intersectionRatio<.05)e.target.classList.remove("live")})},{threshold:[0,.05,.55,1]});ms.forEach(function(m){io.observe(m)})}else ms.forEach(function(m){m.classList.add("live")})})();
 </script>
 <script>
