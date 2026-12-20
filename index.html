@@ -1095,6 +1095,11 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:500;text-tran
   .cprog{display:block;height:3px;margin:-8px 20px 22px;background:rgba(239,233,221,.2);position:relative}
   .cprog i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(var(--pg,.1));box-shadow:0 0 10px rgba(63,224,160,.65)}
 }
+
+/* method heading: fits PT/ES on desktop */
+@media(min-width:901px){#process .split{grid-template-columns:minmax(360px,.95fr) 2fr;gap:72px}#process .split .l h2{font-size:clamp(40px,4.3vw,68px);overflow-wrap:anywhere}#process .split .l h2 em{font-size:.78em;display:inline-block;max-width:100%}}
+
+h1 em,h2 em,h3 em,.tres{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 </style>
 </head>
 <body>
